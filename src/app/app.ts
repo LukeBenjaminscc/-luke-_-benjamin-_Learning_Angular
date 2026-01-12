@@ -9,4 +9,8 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('lukeBenjaminLearningAngular');
+
+  welcome:String = "Welcome to my first project";
+  num:number = 10;
+
 }
