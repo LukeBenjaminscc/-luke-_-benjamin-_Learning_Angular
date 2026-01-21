@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import {from} from 'rxjs';
 
 // @ts-ignore
 @Component({

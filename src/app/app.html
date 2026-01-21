@@ -1,10 +1,19 @@
 <head>
-  <title>Learning Angular</title>
+  <title>Game Review Blog</title>
 </head>
 
+<header>
+  <h1> Luke Benjamin's Video Game Review Blog!</h1>
+</header>
+
 <body>
-  <h1>{{ welcome }}</h1>
-  <h2> Number: {{ num }}</h2>
+<div *ngFor="let game of games">
+  <h3>{{ game.title }}</h3>
+  <p>{{ game.description }}</p>
+  <p>Rating: {{ game.score }}/10</p>
+  <p *ngIf="game.review">Review: ${{ game.review }}</p>
+  <hr />
+</div>
 </body>
 
 
