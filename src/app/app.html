@@ -7,17 +7,10 @@
 </header>
 
 <body>
-<div *ngFor="let game of games">
-  <h3>{{ game.title }}</h3>
-  <p>{{ game.description }}</p>
-  <p>Rating: {{ game.score }}/10</p>
-  <p *ngIf="game.review">Review: ${{ game.review }}</p>
-
   <textarea>Games List</textarea>
   <app-game-list></app-game-list>
 
-  <hr />
-</div>
+
 </body>
 
 

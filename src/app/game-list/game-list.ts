@@ -1,31 +1,32 @@
 import { Component } from '@angular/core';
-import {from} from 'rxjs';
+import { GameListItem } from '../game-list-item/game-list-item';
+import { NgForOf } from '@angular/common';
 
-// @ts-ignore
-@Component({
-  selector: 'app-game-list',
-  imports: [],
-  templateUrl: './game-list.html',
-  styleUrl: './game-list.css',
-})
-
-export interface Game{
+export interface Game {
   id: number;
   title: string;
   description: string;
   score: number;
   review?: string;
-} // end Game
+}
 
+@Component({
+  selector: 'app-game-list',
+  imports: [GameListItem, NgForOf],
+  templateUrl: './game-list.html',
+  styleUrl: './game-list.css',
+})
 export class GameList {
   games: Game[] = [
-    {id: 0,
+    {
+      id: 0,
       title: "Elden Ring",
       description: "Rise, Tarnished, " +
         "and be guided by grace to brandish the power of the Elden Ring and become an" +
         " Elden Lord in the Lands Between.",
       score: 10,
-      review: ""},
+      review: ""
+    },
     {
       id: 1,
       title: "Disco Elysium",
@@ -66,6 +67,5 @@ export class GameList {
       score: 10,
       review: ""
     }
-  ]
-
+  ];
 }

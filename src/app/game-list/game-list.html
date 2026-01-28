@@ -1,6 +1,7 @@
 <p>game-list works!</p>
 
-<app-game-list-item></app-game-list-item>
-<app-game-list-item></app-game-list-item>
-<app-game-list-item></app-game-list-item>
-<app-game-list-item></app-game-list-item>
+
+<app-game-list-item
+  *ngFor="let game of games"
+  [game]="game">
+</app-game-list-item>

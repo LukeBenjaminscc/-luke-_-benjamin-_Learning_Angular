@@ -1,8 +1,9 @@
-<p>game-list-item works!</p>
 
-<div *ngFor="let game of games">
+
+
 <div class="item-container">
-  <h2>{{ game.title}}</h2>
-  <p> {{ game.description }}</p>
-</div>
+  <h2>{{ game.title }}</h2>
+  <p>{{ game.description }}</p>
+  <p>Rating: {{ game.score }}/10</p>
+  <p *ngIf="game.review">Review: {{ game.review }}</p>
 </div>
