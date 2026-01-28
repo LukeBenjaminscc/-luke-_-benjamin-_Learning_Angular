@@ -1,6 +1,13 @@
+// @ts-ignore
+// @ts-ignore
+// @ts-ignore
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { GameListItem } from './game-list-item';
+
+import { Component, Input} from '@angular/core';
+
 
 describe('GameListItem', () => {
   let component: GameListItem;
@@ -21,3 +28,5 @@ describe('GameListItem', () => {
     expect(component).toBeTruthy();
   });
 });
+
+
