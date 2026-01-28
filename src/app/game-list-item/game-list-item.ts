@@ -9,5 +9,5 @@ import { NgIf } from '@angular/common';
   styleUrl: './game-list-item.css',
 })
 export class GameListItem {
-  @Input() game!: Game;
+  @Input() game?: Game;
 }
