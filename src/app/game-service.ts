@@ -40,5 +40,10 @@ export class GameService {
     return of (deletedGame);
 
   } // end deleteGame
+
+  getGameById(id: number): Observable<Game | undefined> {
+    const game = this.games.find(g => g.id === id);
+    return of(game);
+  }// end
 }
 

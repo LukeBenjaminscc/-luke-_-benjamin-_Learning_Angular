@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Game } from '../game-list/game-list';
+import Game from '../data/mock-content';
 import { NgIf } from '@angular/common';
 
 @Component({
