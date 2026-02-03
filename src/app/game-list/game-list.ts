@@ -1,14 +1,8 @@
 import { Component } from '@angular/core';
 import { GameListItem } from '../game-list-item/game-list-item';
 import { NgForOf } from '@angular/common';
-
-export interface Game {
-  id: number;
-  title: string;
-  description: string;
-  score: number;
-  review?: string;
-}
+import { Game } from '../data/mock-content';
+import { GameService } from '../game-service';
 
 @Component({
   selector: 'app-game-list',
@@ -68,4 +62,8 @@ export class GameList {
       review: ""
     }
   ];
+
+  // Dependency Injection: Angular will automatically provide the GameService
+  constructor(private gameService: GameService) { }
 }
+
