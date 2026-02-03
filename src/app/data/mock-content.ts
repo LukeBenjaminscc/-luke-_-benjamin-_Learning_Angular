@@ -1,11 +1,13 @@
 
-export interface Game {
+interface Game {
   id: number;
   title: string;
   description: string;
   score: number;
   review?: string;
 }
+
+export default Game
 
 
 export const GAMES: Game[] = [
