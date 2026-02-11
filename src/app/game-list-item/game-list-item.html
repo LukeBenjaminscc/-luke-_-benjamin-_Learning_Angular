@@ -1,10 +1,9 @@
-
-
 @if(game){
-<div class="item-container">
-  <h2>{{ game.title }}</h2>
-  <p>{{ game.description }}</p>
-  <p>Rating: {{ game.score }}/10</p>
-  <p *ngIf="game.review">Review: {{ game.review }}</p>
-</div>
+  <div class="item-container">
+    <h2>{{ game.title }}</h2>
+    <p>{{ game.description }}</p>
+    <p>Rating: {{ game.score }}/10</p>
+    <p *ngIf="game.review">Review: {{ game.review }}</p>
+    <a [routerLink]="['/game', game.id, 'edit']" class="edit-link">Edit</a>
+  </div>
 }

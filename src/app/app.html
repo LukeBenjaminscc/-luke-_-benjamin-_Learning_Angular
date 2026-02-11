@@ -2,17 +2,23 @@
   <title>Game Review Blog</title>
 </head>
 
+<nav class="navbar">
+  <span class="brand">Game Review Blog</span>
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/page-not-found" routerLinkActive="active">404</a></li>
+  </ul>
+</nav>
+
 <header>
-  <h1> Luke Benjamin's Video Game Review Blog!</h1>
+  <h1>Luke Benjamin's Video Game Review Blog!</h1>
 </header>
 
 <body>
 
-  <app-game-list-item [game]="featuredGame"></app-game-list-item>
-  <app-game-list></app-game-list>
-
+<app-game-list-item [game]="featuredGame"></app-game-list-item>
+<app-game-list></app-game-list>
 
 </body>
-
 
 <router-outlet />
