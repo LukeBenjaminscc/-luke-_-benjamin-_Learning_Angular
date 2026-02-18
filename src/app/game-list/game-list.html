@@ -1,5 +1,8 @@
+<div class="game-row" *ngFor="let game of games">
+  <app-game-list-item [game]="game"></app-game-list-item>
 
-<app-game-list-item
-  *ngFor="let game of games"
-  [game]="game">
-</app-game-list-item>
+  <div class="game-actions">
+    <a [routerLink]="['/game', game.id, 'edit']" class="btn-edit">Edit</a>
+    <button (click)="onDelete(game.id)" class="btn-delete">Delete</button>
+  </div>
+</div>

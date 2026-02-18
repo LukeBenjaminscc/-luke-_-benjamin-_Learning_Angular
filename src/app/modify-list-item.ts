@@ -1,47 +1,104 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import { NgIf } from '@angular/common';
-import {GameService} from './game-service';
+import { GameService } from './game-service';
 import Game from './data/mock-content';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-modify-list-item',
-  imports: [FormsModule, RouterLink, NgIf],
+  imports: [ReactiveFormsModule, RouterLink, NgIf],
   template: `
-    <div class="modify-container" *ngIf="game as g; else notFound">
+    <div class="modify-container">
       <h2>Edit Game</h2>
 
-      <label>
-        Title
-        <input type="text" [(ngModel)]="g.title" />
-      </label>
+      <form [formGroup]="gameForm" (ngSubmit)="onSave()">
 
-      <label>
-        Review
-        <textarea [(ngModel)]="g.review" rows="5"></textarea>
-      </label>
+        <label>
+          Title
+          <input type="text" formControlName="title" />
+          <span class="error" *ngIf="gameForm.get('title')?.touched && gameForm.get('title')?.hasError('required')">
+            Title is required.
+          </span>
+        </label>
 
-      <label>
-        Score
-        <input type="number" [(ngModel)]="g.score" min="0" max="10" />
-      </label>
+        <label>
+          Review
+          <textarea formControlName="review" rows="5"></textarea>
+          <span class="error" *ngIf="gameForm.get('review')?.touched && gameForm.get('review')?.hasError('required')">
+            Review is required.
+          </span>
+        </label>
 
-      <div class="actions">
-        <button (click)="onSave()">Save</button>
-        <a routerLink="/">Cancel</a>
-      </div>
+        <label>
+          Score
+          <input type="number" formControlName="score" />
+          <span class="error" *ngIf="gameForm.get('score')?.touched && gameForm.get('score')?.hasError('required')">
+            Score is required.
+          </span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" [disabled]="gameForm.invalid">Save</button>
+          <button type="button" (click)="onReset()">Reset</button>
+          <a routerLink="/">Cancel</a>
+        </div>
+
+      </form>
     </div>
-
-    <ng-template #notFound>
-      <p>Game not found. <a routerLink="/">Go back home.</a></p>
-    </ng-template>
   `,
+  styles: [`
+    .modify-container {
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    input, textarea {
+      margin-top: 0.25rem;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .error {
+      color: red;
+      font-size: 0.8rem;
+      font-weight: normal;
+      margin-top: 0.2rem;
+    }
+    .actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+  `]
 })
 export class ModifyListItem implements OnInit {
-  game?: Game;
+  gameForm!: FormGroup;
 
   constructor(
+    private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
     private gameService: GameService
@@ -49,16 +106,42 @@ export class ModifyListItem implements OnInit {
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.gameForm = this.fb.group({
+      title:  ['', Validators.required],
+      review: ['', Validators.required],
+      score:  [null, Validators.required],
+    });
+
     this.gameService.getGameById(id).subscribe(game => {
-      this.game = game ? { ...game } : undefined;
+      if (game) {
+        this.gameForm.patchValue({
+          title:  game.title,
+          review: game.review,
+          score:  game.score,
+        });
+      }
     });
   }
 
   onSave(): void {
-    if (this.game) {
-      this.gameService.updateGame(this.game).subscribe(() => {
-        this.router.navigate(['/']);
-      });
-    }
+    if (this.gameForm.invalid) return;
+
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    const updatedGame: Game = {
+      id,
+      ...this.gameForm.value
+    };
+
+    this.gameService.updateGame(updatedGame).subscribe(() => {
+      this.router.navigate(['/']);
+    });
+  }
+
+  onReset(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.gameService.getGameById(id).subscribe(game => {
+      if (game) this.gameForm.patchValue(game);
+    });
   }
 }
