@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import Game, {GAMES} from './data/mock-content';
 import {Observable, of} from 'rxjs';
 
+
 @Injectable({
   providedIn: 'root',
 })
