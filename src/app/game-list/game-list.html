@@ -1,3 +1,7 @@
+<div *ngIf="errorMessage" class="error-message" style="color: red; padding: 10px;">
+  {{ errorMessage }}
+</div>
+
 <div class="game-row" *ngFor="let game of games">
   <app-game-list-item [game]="game"></app-game-list-item>
 
