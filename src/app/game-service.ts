@@ -1,50 +1,50 @@
 import { Injectable } from '@angular/core';
-import Game, {GAMES} from './data/mock-content';
-import {Observable, of} from 'rxjs';
-
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import Game from './data/mock-content';
+import { Observable } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class GameService {
-  private games: Game[] = [...GAMES];
+  private apiUrl = 'api/games';
+  private httpOptions = {
+    headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+  };
 
-  constructor() {
-
-  } // end constructor
+  constructor(private http: HttpClient) {} // end constructor
 
   getGames(): Observable<Game[]> {
-    return of(this.games);
+    return this.http.get<Game[]>(this.apiUrl)
+      .pipe(catchError(this.handleError));
   } // end getGames
 
-  createGame(game: Game): Observable<Game[]>{
-    this.games.push(game);
-    return of (this.games);
+  getGameById(id: number): Observable<Game> {
+    return this.http.get<Game>(`${this.apiUrl}/${id}`)
+      .pipe(catchError(this.handleError));
+  } // end getGameById
+
+  createGame(game: Game): Observable<Game> {
+    return this.http.post<Game>(this.apiUrl, game, this.httpOptions)
+      .pipe(catchError(this.handleError));
   } // end createGame
 
-  updateGame(game: Game ): Observable<Game[]>{
-    const index = this.games.findIndex(g => g.id === game.id);
-    if (index!== -1){
-      this.games[index] = game;
-    } // end if
-    return of (this.games);
+  updateGame(game: Game): Observable<Game> {
+    return this.http.put<Game>(this.apiUrl, game, this.httpOptions)
+      .pipe(catchError(this.handleError));
   } // end updateGame
 
-  deleteGame(id: number): Observable<Game | undefined>{
-    const index = this.games.findIndex(g => g.id === id);
-    let deletedGame: Game | undefined;
-
-    if(index!== -1){
-      deletedGame = this.games[index];
-      this.games.splice(index, 1);
-    } // end if
-    return of (deletedGame);
-
+  deleteGame(id: number): Observable<Game> {
+    return this.http.delete<Game>(`${this.apiUrl}/${id}`, this.httpOptions)
+      .pipe(catchError(this.handleError));
   } // end deleteGame
 
-  getGameById(id: number): Observable<Game | undefined> {
-    const game = this.games.find(g => g.id === id);
-    return of(game);
-  }// end
-}
+  private handleError(error: any) {
+    console.error('An error occurred:', error);
+    return throwError(() => new Error(error.message || 'Server error'));
+  } // end handleError
+
+} // end GameService
 
