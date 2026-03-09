@@ -12,6 +12,10 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
     <div class="modify-container">
       <h2>Edit Game</h2>
 
+      <div *ngIf="errorMessage" class="error-banner">
+        {{ errorMessage }}
+      </div>
+
       <form [formGroup]="gameForm" (ngSubmit)="onSave()">
 
         <label>
@@ -55,6 +59,13 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
       border: 1px solid #ddd;
       border-radius: 8px;
     }
+    .error-banner {
+      color: red;
+      background: #ffe0e0;
+      padding: 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
     label {
       display: flex;
       flex-direction: column;
@@ -96,6 +107,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 })
 export class ModifyListItem implements OnInit {
   gameForm!: FormGroup;
+  errorMessage: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -113,14 +125,17 @@ export class ModifyListItem implements OnInit {
       score:  [null, Validators.required],
     });
 
-    this.gameService.getGameById(id).subscribe(game => {
-      if (game) {
-        this.gameForm.patchValue({
-          title:  game.title,
-          review: game.review,
-          score:  game.score,
-        });
-      }
+    this.gameService.getGameById(id).subscribe({
+      next: (game) => {
+        if (game) {
+          this.gameForm.patchValue({
+            title:  game.title,
+            review: game.review,
+            score:  game.score,
+          });
+        }
+      },
+      error: (err) => this.errorMessage = 'Failed to load game: ' + err.message
     });
   }
 
@@ -133,15 +148,19 @@ export class ModifyListItem implements OnInit {
       ...this.gameForm.value
     };
 
-    this.gameService.updateGame(updatedGame).subscribe(() => {
-      this.router.navigate(['/']);
+    this.gameService.updateGame(updatedGame).subscribe({
+      next: () => this.router.navigate(['/']),
+      error: (err) => this.errorMessage = 'Failed to save game: ' + err.message
     });
   }
 
   onReset(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.gameService.getGameById(id).subscribe(game => {
-      if (game) this.gameForm.patchValue(game);
+    this.gameService.getGameById(id).subscribe({
+      next: (game) => {
+        if (game) this.gameForm.patchValue(game);
+      },
+      error: (err) => this.errorMessage = 'Failed to reset form: ' + err.message
     });
   }
 }
