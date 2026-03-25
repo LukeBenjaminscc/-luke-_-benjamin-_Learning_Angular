@@ -1,13 +1,9 @@
 import { Routes } from '@angular/router';
 import { GameList } from './game-list/game-list';
-import { GameListItem } from './game-list-item/game-list-item';
-import { ModifyListItem } from './modify-list-item';
-import { PageNotFound } from './page-not-found';
 
 export const routes: Routes = [
-  { path: '',               component: GameList },
-  { path: 'game/:id',       component: GameListItem },
-  { path: 'game/:id/edit',  component: ModifyListItem },
-  { path: '**',             component: PageNotFound }
+  { path: '',              component: GameList },
+  { path: 'game/:id',      loadComponent: () => import('./game-list-item/game-list-item').then(m => m.GameListItem) },
+  { path: 'game/:id/edit', loadComponent: () => import('./modify-list-item').then(m => m.ModifyListItem) },
+  { path: '**',            loadComponent: () => import('./page-not-found').then(m => m.PageNotFound) }
 ];
-

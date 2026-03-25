@@ -2,7 +2,9 @@
   <div class="item-container">
     <h2>{{ game.title | uppercase }}</h2>
     <p>{{ game.description | slice:0:40 }}</p>
-    <p>Rating: {{ game.score | number:'1.1-1' }}/10 — {{ game.score | scoreLabel }}</p>
+    <p [style.color]="game.score | scoreColor">
+      Rating: {{ game.score | number:'1.1-1' }}/10 — {{ game.score | scoreLabel }}
+    </p>
     <p *ngIf="game.review">Review: {{ game.review }}</p>
     <a [routerLink]="['/game', game.id, 'edit']" class="edit-link">Edit</a>
   </div>

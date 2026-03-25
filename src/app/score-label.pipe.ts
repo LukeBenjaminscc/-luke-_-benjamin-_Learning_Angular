@@ -1,13 +1,10 @@
-import { Pipe, PipeTransform, OnInit } from '@angular/core';
+import { Pipe, PipeTransform} from '@angular/core';
 
 @Pipe({
   name: 'scoreLabel',
   standalone: true
 })
-export class ScoreLabelPipe implements PipeTransform, OnInit {
-  ngOnInit(): void {
-      throw new Error("Method not implemented.");
-  }
+export class ScoreLabelPipe implements PipeTransform {
   transform(score: number): string {
     if (score === 10) return 'Masterpiece';
     if (score >= 8)   return 'Great';
