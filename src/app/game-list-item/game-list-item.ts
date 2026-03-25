@@ -2,10 +2,11 @@ import { Component, Input } from '@angular/core';
 import Game from '../data/mock-content';
 import { NgIf, UpperCasePipe, DecimalPipe, SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ScoreLabelPipe } from '../score-label.pipe';
 
 @Component({
   selector: 'app-game-list-item',
-  imports: [NgIf, RouterLink, UpperCasePipe, DecimalPipe, SlicePipe],
+  imports: [NgIf, RouterLink, UpperCasePipe, DecimalPipe, SlicePipe, ScoreLabelPipe],
   templateUrl: './game-list-item.html',
   styleUrl: './game-list-item.css',
 })
